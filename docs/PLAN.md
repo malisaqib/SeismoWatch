@@ -10,9 +10,9 @@ The work is split into five packs. Each pack covers its own tables, database rul
 | [2](tasks/2-shahmeer.md) | Shahmeer | Organizations, users, programs, stock | Organization, GovernmentUnit, NonGovernmentOrg, SystemUser, ReliefProgram, ProgramEnrollment, OrgInventory | SP1, ActiveProgramSummary, OrgFulfillmentLeaderboard |
 | [3](tasks/3-musa.md) | Musa | Needs, pledges, deliveries | Product, ResourceRequirement, Commitment, Fulfillment | T1, T3, T4 (requirements), SP2, SP4, RequirementGapView |
 | [4](tasks/4-beneficiaries.md) | Maryam (to confirm) | Field teams, households, aid | FieldTeam, Beneficiary, AidDistribution | T4 (field teams), SP3, BeneficiaryAidHistory, CampOccupancyView |
-| [5](tasks/5-search.md) | fzmustaa2008-ui (to confirm) | Incident reports, semantic search | IncidentReport | Search account permissions |
+| [5](tasks/5-search.md) | Fatima Zahra | Incident reports, semantic search | IncidentReport | Search account permissions |
 
-If the team turns out to be four people, Ali also takes pack 5.
+Maryam has not confirmed yet. If she cannot join, the team splits pack 4 again before stage 1 ends.
 
 ## Requirements by pack
 
@@ -49,12 +49,12 @@ Pack 5 can start before the tables exist by using the mock reports in its old co
 | `04_products_requirements.sql` | Product, ResourceRequirement | Musa |
 | `05_inventory.sql` | OrgInventory | Shahmeer |
 | `06_commitments_fulfillments.sql` | Commitment, Fulfillment | Musa |
-| `07_field_beneficiaries.sql` | FieldTeam, Beneficiary, AidDistribution | Pack 4 |
-| `08_incident_reports.sql` | IncidentReport | Pack 5 |
-| `21` to `23` | Triggers | Ali, Musa, pack 4 |
-| `31` to `33` | Procedures | Shahmeer, Musa, pack 4 |
-| `41` to `44` | Views | Ali, Shahmeer, Musa, pack 4 |
-| `51`, `52` | Database accounts | Pack 5, Ali |
+| `07_field_beneficiaries.sql` | FieldTeam, Beneficiary, AidDistribution | Maryam |
+| `08_incident_reports.sql` | IncidentReport | Fatima |
+| `21` to `23` | Triggers | Ali, Musa, Maryam |
+| `31` to `33` | Procedures | Shahmeer, Musa, Maryam |
+| `41` to `44` | Views | Ali, Shahmeer, Musa, Maryam |
+| `51`, `52` | Database accounts | Fatima, Ali |
 | `61` to `68` | Sample data, in the same order as the tables | Each table's owner |
 
 ## Rules that affect more than one pack
