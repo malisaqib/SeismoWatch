@@ -12,7 +12,7 @@ You set up what everyone else builds on, so do the setup first. You also own the
 | `requirements.txt` | Python packages for the API, screens and search, including `mysql-connector-python` | Setup |
 | `app/database.py` | Connection pool and `get_cursor(user_id)`: dictionary rows, sets `@app_user_id`, commits or rolls back | Setup |
 | `app/main.py` | Starts the API. Load every file in `app/routers/` automatically so nobody else edits this file. | Setup |
-| `ui/app.py`, `ui/api.py`, `ui/components.py` | Home page, API calls and shared styling | Setup |
+| `ui/Home.py`, `ui/api.py`, `ui/components.py` | Home page, API calls and shared styling | Setup |
 | `db/02_disasters.sql` | DisasterType, Disaster, DisasterLocation, ReliefCamp, AuditLog, with indexes | FR-D10 |
 | `db/21_trigger_disaster_audit.sql` | T2: log changes to severity **and** status, with old value, new value, user and time | FR-D02, FR-A05 |
 | `db/41_view_disaster_impact.sql` | DisasterImpactSummary | FR-R05, FR-D09 |

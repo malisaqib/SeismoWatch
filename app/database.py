@@ -46,3 +46,25 @@ def get_cursor(user_id=None):
         raise
     finally:
         connection.close()
+
+
+def insert_row(cursor, table, values):
+    """Add one row and return its new ID. Column names must come from our own code."""
+    columns = ", ".join(values)
+    placeholders = ", ".join(["%s"] * len(values))
+    cursor.execute(
+        f"INSERT INTO {table} ({columns}) VALUES ({placeholders})", tuple(values.values())
+    )
+    return cursor.lastrowid
+
+
+def update_row(cursor, table, key, changes):
+    """Change one row. Column names must come from our own code."""
+    if not changes:
+        return
+    assignments = ", ".join(f"{column} = %s" for column in changes)
+    conditions = " AND ".join(f"{column} = %s" for column in key)
+    cursor.execute(
+        f"UPDATE {table} SET {assignments} WHERE {conditions}",
+        (*changes.values(), *key.values()),
+    )

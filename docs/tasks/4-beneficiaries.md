@@ -27,7 +27,7 @@ You own the last step: field teams go out, families are registered, and each fam
 | `app/schemas/beneficiaries.py` | Request and response shapes | Update the field names |
 | `sql/seed.sql` | Sample data | Match the new columns. Remove the `setval` lines. |
 
-The old project has no household or field team screen, and no SP3, T4 or camp occupancy view. Write those from the proposal. For screen layout, copy the style of `ui/app.py` once Ali has added it.
+The old project has no household or field team screen, and no SP3, T4 or camp occupancy view. Write those from the proposal. For screen layout, copy the style of `ui/Home.py` once Ali has added it.
 
 ## SP3, step by step
 
