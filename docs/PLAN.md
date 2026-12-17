@@ -75,6 +75,13 @@ Sample data uses fixed IDs so the files can refer to each other. Disasters are 1
 4. **Read columns by name.** Use a dictionary cursor. The old code reads `row[0]`, `row[1]`, which breaks when a column moves.
 5. **Errors.** When a trigger or procedure rejects something, the API returns status 400 with the database's message. `app/main.py` already does this, so do not catch those errors in your routes.
 
+## Adding your routes and screens
+
+- **Routes:** add a file in `app/routers/` that defines `router`. It is loaded automatically. `app/routers/disasters.py` is an example to copy.
+- **Who is signed in:** add `user_id: CurrentUserId` to any route that saves something, and pass it to `get_cursor(user_id)`. There is no login yet, so for now the ID comes from the box in the app's side menu and is not checked. Shahmeer's accounts will replace it, in `app/current_user.py` only.
+- **Screens:** add a file in `ui/pages/`. Start it with `start_page(...)` and put API calls inside `with show_errors():`. Both are in `ui/components.py`.
+- **Tests:** use the `client` fixture for routes, and `root` or `app_user` for SQL rules. See `tests/`.
+
 ## Questions the proposal leaves open
 
 Agree on these before stage 2. The suggested answer is in the second column.

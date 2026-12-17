@@ -5,10 +5,13 @@ from pathlib import Path
 
 import mysql.connector
 import pytest
+from fastapi.testclient import TestClient
 
 PROJECT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT))
 
+from app import database  # noqa: E402
+from app.main import app  # noqa: E402
 from db.build import build, load_settings  # noqa: E402
 
 
@@ -51,6 +54,17 @@ def root(settings):
 def app_user(settings):
     """The limited account the app uses."""
     yield from cursor_for(connect(settings, settings["MYSQL_USER"], settings["MYSQL_PASSWORD"]))
+
+
+@pytest.fixture
+def client(settings, monkeypatch):
+    """The API. Unlike the cursors above, what it saves stays until the next test run."""
+    for name, value in settings.items():
+        if name.startswith("MYSQL_"):
+            monkeypatch.setenv(name, value)
+    database.get_pool.cache_clear()
+    yield TestClient(app)
+    database.get_pool.cache_clear()
 
 
 @pytest.fixture

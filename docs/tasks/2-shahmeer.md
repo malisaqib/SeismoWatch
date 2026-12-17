@@ -39,6 +39,7 @@ SystemUser, GovernmentUnit, NonGovernmentOrg and OrgInventory have no old versio
 - Put `/leaderboard` above `/{org_id}` in the router. In the old code it always returns error 422.
 - Insert the Organization row and its subclass row in one transaction.
 - Store password hashes, never the passwords.
+- Add sign-in, so people cannot pick any user ID. Replace the check in `app/current_user.py` and the ID box in `ui/components.py`. Until then the audit log trusts whatever ID is typed.
 
 ## Done when
 

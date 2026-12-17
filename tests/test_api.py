@@ -1,18 +1,7 @@
 import pytest
-from fastapi.testclient import TestClient
 
 from app import database
 from app.main import app
-
-
-@pytest.fixture
-def client(settings, monkeypatch):
-    for name, value in settings.items():
-        if name.startswith("MYSQL_"):
-            monkeypatch.setenv(name, value)
-    database.get_pool.cache_clear()
-    yield TestClient(app)
-    database.get_pool.cache_clear()
 
 
 def test_health_reaches_the_database(client):

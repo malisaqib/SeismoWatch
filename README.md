@@ -35,6 +35,7 @@ The last command starts MySQL and builds the database. Run it again whenever a f
 | Rebuild without sample data | `python db/build.py --empty` |
 | Run the tests | `python -m pytest` |
 | Start the API | `uvicorn app.main:app --reload`, then open http://localhost:8000/docs |
+| Open the app | Start the API first. In a second terminal: `streamlit run ui/Home.py` |
 | Look inside with MySQL Workbench | Host 127.0.0.1, port 3307, user `root`, password from `.env` |
 | Stop MySQL | `docker compose stop` |
 

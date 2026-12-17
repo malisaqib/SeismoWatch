@@ -3,6 +3,8 @@ name: seismowatch
 services:
   db:
     image: mysql:8.0
+    # Pakistan time, so dates and audit times match the clock on the wall.
+    command: ["--default-time-zone=+05:00"]
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Copy .env.example to .env first}
     ports:
