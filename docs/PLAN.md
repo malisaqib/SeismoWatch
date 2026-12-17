@@ -1,0 +1,87 @@
+# Work plan
+
+The work is split into five packs. Each pack covers its own tables, database rules, API routes and screen, so everyone has SQL to present. FR and T/SP codes refer to the project proposal.
+
+## Who does what
+
+| Pack | Owner | Area | Tables | Database rules |
+|---|---|---|---|---|
+| [1](tasks/1-ali.md) | Ali | Setup, disasters, camps, audit | DisasterType, Disaster, DisasterLocation, ReliefCamp, AuditLog | T2, DisasterImpactSummary |
+| [2](tasks/2-shahmeer.md) | Shahmeer | Organizations, users, programs, stock | Organization, GovernmentUnit, NonGovernmentOrg, SystemUser, ReliefProgram, ProgramEnrollment, OrgInventory | SP1, ActiveProgramSummary, OrgFulfillmentLeaderboard |
+| [3](tasks/3-musa.md) | Musa | Needs, pledges, deliveries | Product, ResourceRequirement, Commitment, Fulfillment | T1, T3, T4 (requirements), SP2, SP4, RequirementGapView |
+| [4](tasks/4-beneficiaries.md) | Maryam (to confirm) | Field teams, households, aid | FieldTeam, Beneficiary, AidDistribution | T4 (field teams), SP3, BeneficiaryAidHistory, CampOccupancyView |
+| [5](tasks/5-search.md) | fzmustaa2008-ui (to confirm) | Incident reports, semantic search | IncidentReport | Search account permissions |
+
+If the team turns out to be four people, Ali also takes pack 5.
+
+## Requirements by pack
+
+| Pack | Requirements |
+|---|---|
+| 1 | FR-A03 (disaster types), FR-A04, FR-A05, FR-A06, FR-A07, FR-R05, FR-R09, FR-D02 |
+| 2 | FR-A01, FR-A02, FR-A08, FR-O01, FR-O02, FR-O03, FR-O09, FR-R03, FR-R04, FR-D05 |
+| 3 | FR-A03 (products), FR-A09, FR-A10, FR-O04, FR-O05, FR-O06, FR-O07, FR-R01, FR-R02, FR-D01, FR-D03, FR-D04 (requirements), FR-D06, FR-D08 |
+| 4 | FR-O08, FR-B01, FR-B02, FR-B03, FR-B04, FR-R06, FR-R08, FR-D04 (field teams), FR-D07 |
+| 5 | FR-B05, FR-R07, FR-S01, FR-S02, FR-S03, FR-S04 |
+| Everyone | FR-D09 (your own views), FR-D10 (indexes on your own tables) |
+
+## Order of work
+
+Each stage is finished when its check passes. Add your own dates once you know the course deadlines.
+
+| Stage | What happens | Check |
+|---|---|---|
+| 0. Setup | Ali adds the MySQL container, the database connection and the empty app. | Everyone can start MySQL and open the app on their own machine. |
+| 1. Tables | Everyone writes their tables and indexes. Merge in file-number order, because of foreign keys. | All table files run in order on an empty database with no errors. |
+| 2. Rules | Triggers, procedures, views and sample data. | Each rule has one test that should pass and one that should be rejected. |
+| 3. App | API routes and screens. | Each requirement in your pack can be shown on screen. |
+| 4. Finish | Search, full run-through and report. | The whole story works: declare a disaster, add a need, pledge, deliver, give aid, report, search. |
+
+Pack 5 can start before the tables exist by using the mock reports in its old code.
+
+## SQL file order
+
+| Files | Contents | Owner |
+|---|---|---|
+| `01_organizations_users.sql` | Organization, GovernmentUnit, NonGovernmentOrg, SystemUser | Shahmeer |
+| `02_disasters.sql` | DisasterType, Disaster, DisasterLocation, ReliefCamp, AuditLog | Ali |
+| `03_programs.sql` | ReliefProgram, ProgramEnrollment | Shahmeer |
+| `04_products_requirements.sql` | Product, ResourceRequirement | Musa |
+| `05_inventory.sql` | OrgInventory | Shahmeer |
+| `06_commitments_fulfillments.sql` | Commitment, Fulfillment | Musa |
+| `07_field_beneficiaries.sql` | FieldTeam, Beneficiary, AidDistribution | Pack 4 |
+| `08_incident_reports.sql` | IncidentReport | Pack 5 |
+| `21` to `23` | Triggers | Ali, Musa, pack 4 |
+| `31` to `33` | Procedures | Shahmeer, Musa, pack 4 |
+| `41` to `44` | Views | Ali, Shahmeer, Musa, pack 4 |
+| `51`, `52` | Database accounts | Pack 5, Ali |
+| `61` to `68` | Sample data, in the same order as the tables | Each table's owner |
+
+## Rules that affect more than one pack
+
+1. **Names.** Use the exact table and column names from the proposal. Others will write code against them before your file is merged.
+2. **Running totals.** Only SP2 and CancelCommitment change `quantity_committed`. Only T1 changes `quantity_fulfilled`. No Python code updates either one.
+3. **Current user.** The app runs `SET @app_user_id = ...` on every connection before it writes. T2 reads that value for the audit log.
+4. **Read columns by name.** Use a dictionary cursor. The old code reads `row[0]`, `row[1]`, which breaks when a column moves.
+5. **Errors.** When a trigger or procedure rejects something, the API returns status 400 with the database's message.
+
+## Questions the proposal leaves open
+
+Agree on these before stage 2. The suggested answer is in the second column.
+
+| Question | Suggestion |
+|---|---|
+| FR-O06 (cancel a pledge) has no procedure. | Musa adds `CancelCommitment`, in one transaction like SP2. |
+| A direct INSERT into Commitment or AidDistribution skips SP2 and SP3. The proposal says the rules hold for any client. | Ali creates an app account that can run the procedures but cannot insert into those two tables (`52_app_account.sql`). |
+| A disaster must have at least one location. A foreign key cannot enforce that. | Ali creates the disaster and its first location in one transaction. |
+| An organization must have exactly one subclass row. Foreign keys cannot enforce that. | Shahmeer inserts both rows in one transaction, and adds a trigger that rejects a subclass row that does not match `org_type`. |
+
+## Git steps for everyone
+
+1. Accept the invitation, then clone: `git clone https://github.com/malisaqib/SeismoWatch.git`
+2. Make a branch named after your pack, for example `git checkout -b pack3-tables`.
+3. Commit small pieces and push: `git push -u origin pack3-tables`
+4. Open a pull request. One other person reads it before it is merged.
+5. Run `git pull origin main` before starting each new piece.
+
+Only edit files your pack owns. If you need a change in someone else's file, ask them. Never commit `.env`.
