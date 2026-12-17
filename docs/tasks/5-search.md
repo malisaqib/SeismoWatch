@@ -1,6 +1,6 @@
 # Pack 5: incident reports and semantic search
 
-**Owner:** fzmustaa2008-ui (to confirm)
+**Owner:** Fatima Zahra
 
 You own what teams write from the field, and the search that answers questions about it, such as "Which places reported water shortages last week?" Most of this already works in the old project.
 

@@ -1,0 +1,67 @@
+"""Tests run against their own database, so they never touch your main one."""
+
+import sys
+from pathlib import Path
+
+import mysql.connector
+import pytest
+
+PROJECT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PROJECT))
+
+from db.build import build, load_settings  # noqa: E402
+
+
+@pytest.fixture(scope="session")
+def settings():
+    test_settings = {
+        **load_settings(),
+        "MYSQL_DATABASE": "seismowatch_test",
+        "MYSQL_USER": "seismo_app_test",
+    }
+    build(test_settings, report=lambda line: None)
+    return test_settings
+
+
+def connect(settings, user, password):
+    return mysql.connector.connect(
+        host=settings["MYSQL_HOST"],
+        port=int(settings["MYSQL_PORT"]),
+        database=settings["MYSQL_DATABASE"],
+        user=user,
+        password=password,
+    )
+
+
+def cursor_for(connection):
+    """Give a cursor and undo everything the test did afterwards."""
+    cursor = connection.cursor(dictionary=True, buffered=True)
+    yield cursor
+    connection.rollback()
+    connection.close()
+
+
+@pytest.fixture
+def root(settings):
+    """Full access, for testing constraints and triggers."""
+    yield from cursor_for(connect(settings, "root", settings["MYSQL_ROOT_PASSWORD"]))
+
+
+@pytest.fixture
+def app_user(settings):
+    """The limited account the app uses."""
+    yield from cursor_for(connect(settings, settings["MYSQL_USER"], settings["MYSQL_PASSWORD"]))
+
+
+@pytest.fixture
+def needs_tables(root):
+    """Skip a test until the tables it reads have been merged."""
+
+    def check(*tables):
+        root.execute("SHOW TABLES")
+        existing = {next(iter(row.values())) for row in root.fetchall()}
+        missing = set(tables) - existing
+        if missing:
+            pytest.skip(f"waiting for {', '.join(sorted(missing))}")
+
+    return check

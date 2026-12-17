@@ -1,0 +1,19 @@
+# Database and API
+mysql-connector-python
+python-dotenv
+fastapi
+uvicorn[standard]
+
+# Screens
+streamlit
+requests
+folium
+streamlit-folium
+
+# Semantic search
+chromadb
+groq
+
+# Tests
+pytest
+httpx

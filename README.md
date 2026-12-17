@@ -14,6 +14,30 @@ CS220 Database Design and Implementation, Fall 2026.
 2. Open your own brief in [docs/tasks](docs/tasks).
 3. Read the MySQL notes in [docs/PORTING.md](docs/PORTING.md) before you reuse any old SQL.
 
+## Set up your computer
+
+You need Python 3.11 or newer and [Docker Desktop](https://www.docker.com/products/docker-desktop/), with Docker running. You do not need to install MySQL.
+
+```
+git clone https://github.com/malisaqib/SeismoWatch.git
+cd SeismoWatch
+python -m venv .venv
+.venv\Scripts\activate          (on Mac or Linux: source .venv/bin/activate)
+pip install -r requirements.txt
+copy .env.example .env          (on Mac or Linux: cp .env.example .env)
+python db/build.py
+```
+
+The last command starts MySQL and builds the database. Run it again whenever a file in `db/` changes. It deletes the database and builds it fresh, so keep anything you need in a sample data file.
+
+| To do this | Run |
+|---|---|
+| Rebuild without sample data | `python db/build.py --empty` |
+| Run the tests | `python -m pytest` |
+| Start the API | `uvicorn app.main:app --reload`, then open http://localhost:8000/docs |
+| Look inside with MySQL Workbench | Host 127.0.0.1, port 3307, user `root`, password from `.env` |
+| Stop MySQL | `docker compose stop` |
+
 ## Folders
 
 | Folder | What goes in it |

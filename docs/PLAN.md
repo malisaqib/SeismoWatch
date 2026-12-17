@@ -10,9 +10,9 @@ The work is split into five packs. Each pack covers its own tables, database rul
 | [2](tasks/2-shahmeer.md) | Shahmeer | Organizations, users, programs, stock | Organization, GovernmentUnit, NonGovernmentOrg, SystemUser, ReliefProgram, ProgramEnrollment, OrgInventory | SP1, ActiveProgramSummary, OrgFulfillmentLeaderboard |
 | [3](tasks/3-musa.md) | Musa | Needs, pledges, deliveries | Product, ResourceRequirement, Commitment, Fulfillment | T1, T3, T4 (requirements), SP2, SP4, RequirementGapView |
 | [4](tasks/4-beneficiaries.md) | Maryam (to confirm) | Field teams, households, aid | FieldTeam, Beneficiary, AidDistribution | T4 (field teams), SP3, BeneficiaryAidHistory, CampOccupancyView |
-| [5](tasks/5-search.md) | fzmustaa2008-ui (to confirm) | Incident reports, semantic search | IncidentReport | Search account permissions |
+| [5](tasks/5-search.md) | Fatima Zahra | Incident reports, semantic search | IncidentReport | Search account permissions |
 
-If the team turns out to be four people, Ali also takes pack 5.
+Maryam has not confirmed yet. If she cannot join, the team splits pack 4 again before stage 1 ends.
 
 ## Requirements by pack
 
@@ -49,21 +49,31 @@ Pack 5 can start before the tables exist by using the mock reports in its old co
 | `04_products_requirements.sql` | Product, ResourceRequirement | Musa |
 | `05_inventory.sql` | OrgInventory | Shahmeer |
 | `06_commitments_fulfillments.sql` | Commitment, Fulfillment | Musa |
-| `07_field_beneficiaries.sql` | FieldTeam, Beneficiary, AidDistribution | Pack 4 |
-| `08_incident_reports.sql` | IncidentReport | Pack 5 |
-| `21` to `23` | Triggers | Ali, Musa, pack 4 |
-| `31` to `33` | Procedures | Shahmeer, Musa, pack 4 |
-| `41` to `44` | Views | Ali, Shahmeer, Musa, pack 4 |
-| `51`, `52` | Database accounts | Pack 5, Ali |
+| `07_field_beneficiaries.sql` | FieldTeam, Beneficiary, AidDistribution | Maryam |
+| `08_incident_reports.sql` | IncidentReport | Fatima |
+| `21` to `23` | Triggers | Ali, Musa, Maryam |
+| `31` to `33` | Procedures | Shahmeer, Musa, Maryam |
+| `41` to `44` | Views | Ali, Shahmeer, Musa, Maryam |
+| `51`, `52` | Database accounts | Fatima, Ali |
 | `61` to `68` | Sample data, in the same order as the tables | Each table's owner |
+
+`python db/build.py` runs these files in order. If your file uses tables from another pack that may not be merged yet, such as a view or sample data, start it with a line like this:
+
+```sql
+-- needs: Beneficiary, FieldTeam
+```
+
+The build then skips the file until those tables exist, instead of failing.
+
+Sample data uses fixed IDs so the files can refer to each other. Disasters are 1 to 3 and locations are 1 to 6. See `db/62_seed_disasters.sql`.
 
 ## Rules that affect more than one pack
 
-1. **Names.** Use the exact table and column names from the proposal. Others will write code against them before your file is merged.
+1. **Names.** Use the exact table and column names from the proposal. Others will write code against them before your file is merged. Capital letters matter: in our MySQL, `disaster` and `Disaster` are different tables.
 2. **Running totals.** Only SP2 and CancelCommitment change `quantity_committed`. Only T1 changes `quantity_fulfilled`. No Python code updates either one.
-3. **Current user.** The app runs `SET @app_user_id = ...` on every connection before it writes. T2 reads that value for the audit log.
+3. **Current user.** Use `get_cursor(user_id)` from `app/database.py`. It sets `@app_user_id` for you. T2 reads that value for the audit log.
 4. **Read columns by name.** Use a dictionary cursor. The old code reads `row[0]`, `row[1]`, which breaks when a column moves.
-5. **Errors.** When a trigger or procedure rejects something, the API returns status 400 with the database's message.
+5. **Errors.** When a trigger or procedure rejects something, the API returns status 400 with the database's message. `app/main.py` already does this, so do not catch those errors in your routes.
 
 ## Questions the proposal leaves open
 
@@ -72,7 +82,7 @@ Agree on these before stage 2. The suggested answer is in the second column.
 | Question | Suggestion |
 |---|---|
 | FR-O06 (cancel a pledge) has no procedure. | Musa adds `CancelCommitment`, in one transaction like SP2. |
-| A direct INSERT into Commitment or AidDistribution skips SP2 and SP3. The proposal says the rules hold for any client. | Ali creates an app account that can run the procedures but cannot insert into those two tables (`52_app_account.sql`). |
+| A direct INSERT into Commitment or AidDistribution skips SP2 and SP3. The proposal says the rules hold for any client. | Done in `52_app_account.sql`. The app account can run the procedures but cannot write to those two tables. It also cannot delete rows or edit the running totals. |
 | A disaster must have at least one location. A foreign key cannot enforce that. | Ali creates the disaster and its first location in one transaction. |
 | An organization must have exactly one subclass row. Foreign keys cannot enforce that. | Shahmeer inserts both rows in one transaction, and adds a trigger that rejects a subclass row that does not match `org_type`. |
 

@@ -8,7 +8,7 @@ You set up what everyone else builds on, so do the setup first. You also own the
 
 | File | What it does | Covers |
 |---|---|---|
-| `docker-compose.yml` | Starts MySQL 8.0 and runs the files in `db/` in number order | Setup |
+| `docker-compose.yml`, `db/build.py` | Starts MySQL 8.0 and runs the files in `db/` in number order | Setup |
 | `requirements.txt` | Python packages for the API, screens and search, including `mysql-connector-python` | Setup |
 | `app/database.py` | Connection pool and `get_cursor(user_id)`: dictionary rows, sets `@app_user_id`, commits or rolls back | Setup |
 | `app/main.py` | Starts the API. Load every file in `app/routers/` automatically so nobody else edits this file. | Setup |
@@ -42,6 +42,6 @@ You set up what everyone else builds on, so do the setup first. You also own the
 ## Done when
 
 - [ ] A teammate can clone the repo, run one command and get a working empty database.
-- [ ] Adding the same tehsil to a disaster twice is rejected.
-- [ ] Changing severity or status adds exactly one audit row. Changing only the description adds none.
+- [x] Adding the same tehsil to a disaster twice is rejected.
+- [x] Changing severity or status adds exactly one audit row. Changing only the description adds none.
 - [ ] The impact numbers match totals you add up by hand from the sample data.
