@@ -19,24 +19,17 @@ You own who is allowed to take part: accounts, organizations and their approval,
 | `app/routers/programs.py` | Create a program, change its status, enrol, withdraw | FR-A08, FR-O03 |
 | `ui/pages/3_Organizations.py`, `4_Programs.py` | Screens | |
 
-## What you can reuse
+## Where to start
 
-| Old file | Use it for | Change |
-|---|---|---|
-| `sql/tables.sql` | Program, organization and enrolment tables | MySQL syntax. Split the organization table into three. Drop `org_category`. Admin links point to SystemUser. |
-| `sql/sp1_enroll.sql` | SP1. The three checks are correct. | Use SIGNAL for errors |
-| `sql/views.sql` | Both views | ActiveProgramSummary needs little change. Rewrite the leaderboard totals. See below. |
-| `app/routers/organizations.py`, `programs.py` | Routes | Read columns by name |
-| `ui/*.py` | Screens | Split into pages. Leave the gap report tab to Musa. |
-| `sql/seed.sql` | Sample data | Match the new columns. Remove the `setval` lines. |
-
-SystemUser, GovernmentUnit, NonGovernmentOrg and OrgInventory have no old version. Write them from the proposal.
+- **Requirements:** proposal sections 2.1 (FR-A01, FR-A02, FR-A08) and 2.2.
+- **Columns:** the Organization, GovernmentUnit, NonGovernmentOrg, SystemUser, ReliefProgram, ProgramEnrollment and OrgInventory rows of section 3.3.
+- **Examples to follow:** `db/02_disasters.sql` for tables, `app/routers/disasters.py` for routes, `ui/pages/1_Disasters.py` for screens.
 
 ## Watch out
 
 - **Your file runs first, so merge it first.** Organization and SystemUser point at each other. Create Organization without the `approved_by` foreign key, create SystemUser, then add that key with ALTER TABLE.
-- The old leaderboard counts a pledge once per delivery, so a 75% organization shows as 37.5%. Total deliveries per commitment first. It also ranks across everything, but FR-R03 ranks within one program.
-- Put `/leaderboard` above `/{org_id}` in the router. In the old code it always returns error 422.
+- In the leaderboard, total the deliveries per commitment before joining, or each pledge is counted once per delivery. FR-R03 ranks within one program, not across all of them.
+- Put `/leaderboard` above `/{org_id}` in the router, or `leaderboard` is read as an ID.
 - Insert the Organization row and its subclass row in one transaction.
 - Store password hashes, never the passwords.
 - Add sign-in, so people cannot pick any user ID. Replace the check in `app/current_user.py` and the ID box in `ui/components.py`. Until then the audit log trusts whatever ID is typed.

@@ -12,7 +12,7 @@ CS220 Database Design and Implementation, Fall 2026.
 
 1. Read [docs/PLAN.md](docs/PLAN.md) for who does what and in which order.
 2. Open your own brief in [docs/tasks](docs/tasks).
-3. Read the MySQL notes in [docs/PORTING.md](docs/PORTING.md) before you reuse any old SQL.
+3. Read [docs/MYSQL_NOTES.md](docs/MYSQL_NOTES.md) before you write SQL.
 
 ## Set up your computer
 
@@ -49,6 +49,3 @@ The last command starts MySQL and builds the database. Run it again whenever a f
 | `search/` | Embedding, retrieval and answer generation |
 | `tests/` | Tests for the database rules and the API |
 
-## Credits
-
-Parts of this project are adapted from DisasterLink, an earlier CS220 project (Spring 2026) by Ali Saqib, Asjad Abbas and Aliza Taimur: [asjad3/DBproject](https://github.com/asjad3/DBproject) and [malisaqib/AI-disaster-management](https://github.com/malisaqib/AI-disaster-management).
