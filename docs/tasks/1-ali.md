@@ -21,22 +21,14 @@ You set up what everyone else builds on, so do the setup first. You also own the
 | `app/routers/disasters.py`, `app/routers/audit.py` | Disaster types, disasters, locations, camps, audit search | FR-A03, FR-A04, FR-A06, FR-A07, FR-R09 |
 | `ui/pages/1_Disasters.py`, `2_Map.py`, `9_Audit.py` | Screens | |
 
-## What you can reuse
+## Where to start
 
-| Old file | Use it for | Change |
-|---|---|---|
-| `sql/tables.sql` | Disaster, location, camp and audit tables | MySQL syntax. Camps use (`location_id`, `camp_no`) and `camp_status`. Disaster gains `actual_end_date` and the Recovery status. `tehsil` is required and unique per disaster and district. |
-| `sql/trigger_t2.sql` | T2 | Add status. Use `@app_user_id`, not `current_user`. |
-| `sql/view_impact.sql` | Column list only | Rewrite the joins. The totals are wrong. See below. |
-| `app/database.py`, `app/main.py` | Structure | Swap psycopg2 for mysql-connector |
-| `app/routers/disasters.py` | Routes | Read columns by name |
-| `ui/*.py` | Home, map and disaster screens | Split into pages. Update names such as `gps_latitude`, now `latitude`. |
-| `sql/seed.sql` | Sample data | Match the new columns. Remove the `setval` lines. |
+Follow the proposal: section 2.1 for the requirements, and the DisasterType, Disaster, DisasterLocation, ReliefCamp and AuditLog rows of section 3.3 for the columns.
 
 ## Watch out
 
-- The old impact view multiplies its sums: it shows 12.6 million affected people where the data says 1.05 million. Total each table in its own subquery, then join.
-- Latitude must be 23 to 38 and longitude 60 to 78. The old checks allow the whole world.
+- Joining all the child tables in the impact view multiplies the sums. Total each table in its own subquery, then join.
+- Latitude must be 23 to 38 and longitude 60 to 78.
 - Changing a disaster's severity with no user set should still work and log an empty user.
 
 ## Done when
@@ -44,4 +36,5 @@ You set up what everyone else builds on, so do the setup first. You also own the
 - [ ] A teammate can clone the repo, run one command and get a working empty database.
 - [x] Adding the same tehsil to a disaster twice is rejected.
 - [x] Changing severity or status adds exactly one audit row. Changing only the description adds none.
+- [ ] Routes and screens for disasters, places, camps and the audit log work.
 - [ ] The impact numbers match totals you add up by hand from the sample data.

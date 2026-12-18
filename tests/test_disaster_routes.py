@@ -149,4 +149,4 @@ def test_impact_explains_when_other_packs_are_missing(client):
     if response.status_code == 503:
         assert "not been built yet" in response.json()["detail"]
     else:
-        assert response.json()["affected_population"] == 1_050_000
+        assert response.json()["affected_population"] == 715_000

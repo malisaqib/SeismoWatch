@@ -17,17 +17,11 @@ You own the last step: field teams go out, families are registered, and each fam
 | `app/routers/beneficiaries.py` | Register, update status, move camp, record aid, history, coverage, occupancy | FR-B01, FR-B02, FR-B03, FR-B04, FR-R06, FR-R08 |
 | `ui/pages/6_Field_Teams.py`, `7_Households.py` | Screens | |
 
-## What you can reuse
+## Where to start
 
-| Old file | Use it for | Change |
-|---|---|---|
-| `sql/tables.sql` | All three tables | MySQL syntax. FieldTeam gains `program_id`, `leader_phone` and `withdrawal_date`. Beneficiary gains `camp_no` and `vulnerable_members`. Address is now village, tehsil and district. |
-| `sql/view_aid_history.sql` | BeneficiaryAidHistory. The joins are correct. | Rename columns. Add `beneficiary_id` filters in the query that reads it. |
-| `app/routers/beneficiaries.py` | Routes | Read columns by name. Record aid by calling SP3, not with INSERT. |
-| `app/schemas/beneficiaries.py` | Request and response shapes | Update the field names |
-| `sql/seed.sql` | Sample data | Match the new columns. Remove the `setval` lines. |
-
-The old project has no household or field team screen, and no SP3, T4 or camp occupancy view. Write those from the proposal. For screen layout, copy the style of `ui/Home.py` once Ali has added it.
+- **Requirements:** proposal sections 2.2 (FR-O08), 2.3 (FR-B01 to FR-B04) and 2.4 (FR-R06, FR-R08).
+- **Columns:** the FieldTeam, Beneficiary and AidDistribution rows of section 3.3. The camp link is explained under R20 in section 3.4.
+- **Examples to follow:** `db/02_disasters.sql` for tables, `app/routers/disasters.py` for routes, `ui/pages/1_Disasters.py` for screens.
 
 ## SP3, step by step
 
@@ -38,9 +32,9 @@ The old project has no household or field team screen, and no SP3, T4 or camp oc
 
 ## Watch out
 
-- Do not copy the old `uq_distribution` constraint. It is replaced by the interval rule in SP3.
+- Do not add a UNIQUE constraint on household, product and program. Repeat aid is allowed after the interval, and SP3 checks that.
 - A household's camp must be in its own location. Use one foreign key on both columns: (`location_id`, `camp_no`).
-- CNIC is 13 digits with no dashes. The old sample data has dashes. Several households may have no CNIC.
+- CNIC is 13 digits with no dashes. Several households may have no CNIC.
 - If no date is given, set today's date in SP3. Sending NULL fails, even with a default on the column.
 - For coverage and occupancy, count households and people in separate subqueries before joining.
 

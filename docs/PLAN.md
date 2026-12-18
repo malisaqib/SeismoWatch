@@ -37,7 +37,7 @@ Each stage is finished when its check passes. Add your own dates once you know t
 | 3. App | API routes and screens. | Each requirement in your pack can be shown on screen. |
 | 4. Finish | Search, full run-through and report. | The whole story works: declare a disaster, add a need, pledge, deliver, give aid, report, search. |
 
-Pack 5 can start before the tables exist by using the mock reports in its old code.
+Pack 5 can start the search part before the tables exist, using a few sample reports kept in a Python list.
 
 ## SQL file order
 
@@ -72,7 +72,7 @@ Sample data uses fixed IDs so the files can refer to each other. Disasters are 1
 1. **Names.** Use the exact table and column names from the proposal. Others will write code against them before your file is merged. Capital letters matter: in our MySQL, `disaster` and `Disaster` are different tables.
 2. **Running totals.** Only SP2 and CancelCommitment change `quantity_committed`. Only T1 changes `quantity_fulfilled`. No Python code updates either one.
 3. **Current user.** Use `get_cursor(user_id)` from `app/database.py`. It sets `@app_user_id` for you. T2 reads that value for the audit log.
-4. **Read columns by name.** Use a dictionary cursor. The old code reads `row[0]`, `row[1]`, which breaks when a column moves.
+4. **Read columns by name.** Use `get_cursor()`, which returns rows by column name. Reading `row[0]`, `row[1]` breaks when a column moves.
 5. **Errors.** When a trigger or procedure rejects something, the API returns status 400 with the database's message. `app/main.py` already does this, so do not catch those errors in your routes.
 
 ## Adding your routes and screens

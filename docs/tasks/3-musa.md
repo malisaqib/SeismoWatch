@@ -19,19 +19,11 @@ You own the centre of the system: what is needed, who promised it, and what arri
 | `app/routers/commitments.py` | Pledge, cancel, log a delivery, verify a delivery | FR-O05, FR-O06, FR-O07, FR-A10 |
 | `ui/pages/5_Needs_and_Pledges.py` | Screen | |
 
-## What you can reuse
+## Where to start
 
-| Old file | Use it for | Change |
-|---|---|---|
-| `sql/tables.sql` | Product, requirement, commitment and fulfillment tables | MySQL syntax. Add the new columns from the proposal. "Partial" is now "Partially Fulfilled". |
-| `sql/trigger_t1.sql` | The status steps only | Rewrite the totals. See below. |
-| `sql/sp_gap_report.sql` | SP4. The query is correct. | Make it a procedure. It was called SP2 in the old project. |
-| `sql/view_gap.sql` | RequirementGapView | Small syntax changes |
-| `app/routers/programs.py` | `gap_report` route only | Move it to `requirements.py` |
-| `ui/page_programs.py` | Gap report tab only | Move it to your page |
-| `sql/seed.sql` | Sample data | Match the new columns. Remove the `setval` lines. |
-
-T3, T4, SP2 and CancelCommitment have no old version. Write them from the proposal.
+- **Requirements:** proposal sections 2.1 (FR-A03 products, FR-A09, FR-A10), 2.2 (FR-O04 to FR-O07), 2.4 (FR-R01, FR-R02) and 2.5.
+- **Columns:** the Product, ResourceRequirement, Commitment and Fulfillment rows of section 3.3.
+- **Examples to follow:** `db/21_trigger_disaster_audit.sql` for a trigger, `db/02_disasters.sql` for tables, `app/routers/disasters.py` for routes.
 
 ## SP2, step by step
 
@@ -43,7 +35,7 @@ T3, T4, SP2 and CancelCommitment have no old version. Write them from the propos
 
 ## Watch out
 
-- The old T1 adds a pledge once per delivery: 1,200 pledged shows as 2,400. The new T1 only adds the new delivery to `quantity_fulfilled`. It never changes `quantity_committed`.
+- T1 only adds the new delivery to `quantity_fulfilled`. It never changes `quantity_committed`. Recounting pledges by joining them to deliveries counts each pledge once per delivery.
 - In sample data, start both totals at 0 and create pledges by calling SP2. Otherwise T1 counts deliveries twice.
 - CancelCommitment returns only the undelivered part to stock, and lowers `quantity_committed` by the same amount.
 

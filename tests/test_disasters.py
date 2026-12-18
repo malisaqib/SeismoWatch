@@ -29,12 +29,12 @@ def audit_rows(cursor, disaster_id):
 
 
 def test_same_tehsil_twice_is_rejected(root):
-    values = (2, "Balochistan", "Usta Muhammad", "usta muhammad", 10, 28.2, 68.0)
+    values = (2, "Balochistan", "Harnai", "harnai", 10, 30.1, 67.9)
     assert_rejected(root, errorcode.ER_DUP_ENTRY, ADD_LOCATION, values)
 
 
 def test_same_tehsil_in_another_disaster_is_accepted(root):
-    root.execute(ADD_LOCATION, (3, "Balochistan", "Usta Muhammad", "Usta Muhammad", 10, 28.2, 68.0))
+    root.execute(ADD_LOCATION, (3, "Balochistan", "Harnai", "Harnai", 10, 30.1, 67.9))
 
 
 @pytest.mark.parametrize(
