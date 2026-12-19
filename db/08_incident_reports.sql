@@ -1,0 +1,40 @@
+-- needs: FieldTeam, SystemUser
+-- Incident reports submitted by field officers.
+-- Covers FR-B05 and FR-D10.
+
+CREATE TABLE IncidentReport (
+    report_id INT AUTO_INCREMENT PRIMARY KEY,
+    team_id INT NOT NULL,
+    location_id INT NOT NULL,
+    submitted_by INT NOT NULL,
+    report_title VARCHAR(200) NOT NULL,
+    report_body TEXT NOT NULL,
+    report_date DATETIME NOT NULL,
+    severity_flag ENUM('Info', 'Warning', 'Critical') NOT NULL,
+    team_status_reported ENUM(
+        'Operational', 'Needs Support', 'Suspended'
+    ) NOT NULL,
+    embedded_at DATETIME NULL,
+
+    CONSTRAINT fk_report_team
+        FOREIGN KEY (team_id)
+        REFERENCES FieldTeam (team_id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT fk_report_location
+        FOREIGN KEY (location_id)
+        REFERENCES DisasterLocation (location_id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT fk_report_user
+        FOREIGN KEY (submitted_by)
+        REFERENCES SystemUser (user_id)
+        ON DELETE RESTRICT,
+
+    INDEX idx_report_team (team_id),
+    INDEX idx_report_location (location_id),
+    INDEX idx_report_user (submitted_by),
+    INDEX idx_report_date (report_date),
+    INDEX idx_report_severity (severity_flag),
+    INDEX idx_report_embedded (embedded_at)
+);
