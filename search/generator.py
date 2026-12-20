@@ -24,7 +24,7 @@ def generate_answer(question, passages, client=None):
         client = Groq(api_key=key, timeout=30.0, max_retries=0)
     evidence = [{"id": p["id"], "text": p["text"][:12000]} for p in passages]
     response = client.chat.completions.create(
-        model=os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile"),
+        model=os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b"),
         temperature=0,
         response_format={"type": "json_object"},
         messages=[
