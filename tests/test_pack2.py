@@ -145,6 +145,8 @@ def test_reliability_counts_multiple_deliveries_once_per_commitment(
                       (%s, 2, '2026-10-08', 'Direct')""",
             (commitment_id, commitment_id),
         )
+        # The API uses its own connection, which only sees committed rows.
+        root.execute("COMMIT")
 
         response = client.get("/organizations/1/reliability")
         assert response.status_code == 200, response.text
@@ -175,3 +177,4 @@ def test_reliability_counts_multiple_deliveries_once_per_commitment(
             )
             root.execute("DELETE FROM OrgInventory WHERE product_id = %s", (product_id,))
             root.execute("DELETE FROM Product WHERE product_id = %s", (product_id,))
+            root.execute("COMMIT")
