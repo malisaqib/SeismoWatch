@@ -10,7 +10,7 @@ A new page starts like this:
 from contextlib import contextmanager
 
 import streamlit as st
-from api import ApiError
+from api import ApiError, post
 
 SEVERITIES = ["Low", "Medium", "High", "Critical"]
 SEVERITY_COLORS = {
@@ -23,20 +23,42 @@ SEVERITY_COLORS = {
 
 def start_page(title, description):
     st.set_page_config(page_title=f"{title} | SeismoWatch", layout="wide")
-    # Re-saving keeps the value when the user moves to another page.
-    st.session_state.user_id = st.session_state.get("user_id")
-    st.sidebar.number_input(
-        "Your user ID",
-        min_value=1,
-        step=1,
-        key="user_id",
-        placeholder="Not set",
-        help="Recorded in the audit log. This is replaced when login is ready.",
-    )
+    sign_in_box()
     st.title(title)
     st.caption(description)
     if message := st.session_state.pop("saved_message", None):
         st.success(message)
+
+
+def signed_in_user():
+    """The signed-in account, or None. Pages can use it to pick sensible defaults."""
+    return st.session_state.get("user")
+
+
+def sign_in_box():
+    """Sign in or out from the side menu. The token is kept for this browser tab."""
+    user = signed_in_user()
+    if user:
+        st.sidebar.markdown(f"Signed in as **{user['full_name']}**  \n{user['role']}")
+        if st.sidebar.button("Sign out"):
+            st.session_state.pop("token", None)
+            st.session_state.pop("user", None)
+            st.rerun()
+        return
+    with st.sidebar.form("sign_in"):
+        st.markdown("**Sign in**")
+        email = st.text_input("Email").strip()
+        password = st.text_input("Password", type="password")
+        if st.form_submit_button("Sign in"):
+            try:
+                result = post("/auth/login", {"email": email, "password": password})
+            except ApiError as error:
+                st.error(str(error))
+                return
+            st.session_state.token = result["token"]
+            st.session_state.user = result["user"]
+            st.rerun()
+    st.sidebar.caption("You can look around without signing in. Saving changes needs an account.")
 
 
 @contextmanager

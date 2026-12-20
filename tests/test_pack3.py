@@ -11,12 +11,13 @@ import pytest
 import requests
 from mysql.connector import Error, errorcode
 from streamlit.testing.v1 import AppTest
+from sign_in import signed_in
 
-ADMIN_HEADERS = {"X-User-Id": "1"}
-NDMA_HEADERS = {"X-User-Id": "2"}  # org_id = 1, enrolled in program 1 (Active)
-PDMA_HEADERS = {"X-User-Id": "3"}  # org_id = 2, enrolled in program 2 (Active)
-EDHI_HEADERS = {"X-User-Id": "4"}  # org_id = 3, enrolled in programs 1 and 2 (Active)
-PENDING_HEADERS = {"X-User-Id": "5"}  # org_id = 4, Pending (not enrolled)
+ADMIN_HEADERS = signed_in(1)
+NDMA_HEADERS = signed_in(2)  # org_id = 1, enrolled in program 1 (Active)
+PDMA_HEADERS = signed_in(3)  # org_id = 2, enrolled in program 2 (Active)
+EDHI_HEADERS = signed_in(4)  # org_id = 3, enrolled in programs 1 and 2 (Active)
+PENDING_HEADERS = signed_in(5)  # org_id = 4, Pending (not enrolled)
 UI = Path(__file__).resolve().parent.parent / "ui"
 
 

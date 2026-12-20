@@ -10,8 +10,9 @@ from uuid import uuid4
 
 import pytest
 from mysql.connector import Error, errorcode
+from sign_in import signed_in
 
-USER = {"X-User-Id": "1"}
+USER = signed_in(1)
 EDHI = 3  # organization 3 is enrolled in programs 1 and 2
 FOOD_PACK = 1  # redistribution interval: 30 days
 ORS = 2  # redistribution interval: 7 days

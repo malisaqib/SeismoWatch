@@ -9,10 +9,9 @@ The work is split into five packs. Each pack covers its own tables, database rul
 | [1](tasks/1-ali.md) | Ali | Setup, disasters, camps, audit | DisasterType, Disaster, DisasterLocation, ReliefCamp, AuditLog | T2, DisasterImpactSummary |
 | [2](tasks/2-shahmeer.md) | Shahmeer | Organizations, users, programs, stock | Organization, GovernmentUnit, NonGovernmentOrg, SystemUser, ReliefProgram, ProgramEnrollment, OrgInventory | SP1, ActiveProgramSummary, OrgFulfillmentLeaderboard |
 | [3](tasks/3-musa.md) | Musa | Needs, pledges, deliveries | Product, ResourceRequirement, Commitment, Fulfillment | T1, T3, T4 (requirements), SP2, SP4, RequirementGapView |
-| [4](tasks/4-beneficiaries.md) | Maryam (to confirm) | Field teams, households, aid | FieldTeam, Beneficiary, AidDistribution | T4 (field teams), SP3, BeneficiaryAidHistory, CampOccupancyView |
+| [4](tasks/4-beneficiaries.md) | Maryam | Field teams, households, aid | FieldTeam, Beneficiary, AidDistribution | T4 (field teams), SP3, BeneficiaryAidHistory, CampOccupancyView |
 | [5](tasks/5-search.md) | Fatima Zahra | Incident reports, semantic search | IncidentReport | Search account permissions |
 
-Maryam has not confirmed yet. If she cannot join, the team splits pack 4 again before stage 1 ends.
 
 ## Requirements by pack
 
@@ -51,7 +50,7 @@ Pack 5 can start the search part before the tables exist, using a few sample rep
 | `06_commitments_fulfillments.sql` | Commitment, Fulfillment | Musa |
 | `07_field_beneficiaries.sql` | FieldTeam, Beneficiary, AidDistribution | Maryam |
 | `08_incident_reports.sql` | IncidentReport | Fatima |
-| `21` to `23` | Triggers | Ali, Musa, Maryam |
+| `21` to `24` | Triggers | Ali, Musa, Maryam, Shahmeer |
 | `31` to `33` | Procedures | Shahmeer, Musa, Maryam |
 | `41` to `44` | Views | Ali, Shahmeer, Musa, Maryam |
 | `51`, `52` | Database accounts | Fatima, Ali |
@@ -78,7 +77,7 @@ Sample data uses fixed IDs so the files can refer to each other. Disasters are 1
 ## Adding your routes and screens
 
 - **Routes:** add a file in `app/routers/` that defines `router`. It is loaded automatically. `app/routers/disasters.py` is an example to copy.
-- **Who is signed in:** add `user_id: CurrentUserId` to any route that saves something, and pass it to `get_cursor(user_id)`. There is no login yet, so for now the ID comes from the box in the app's side menu and is not checked. Shahmeer's accounts will replace it, in `app/current_user.py` only.
+- **Who is signed in:** add `user_id: CurrentUserId` to any route that saves something, and pass it to `get_cursor(user_id)`. People sign in from the side menu (`POST /auth/login`), and the screens send their token with every call. Use `require_actor(cursor, user_id, {"Admin"})` from `app/authorization.py` when only some roles may do something.
 - **Screens:** add a file in `ui/pages/`. Start it with `start_page(...)` and put API calls inside `with show_errors():`. Both are in `ui/components.py`.
 - **Tests:** use the `client` fixture for routes, and `root` or `app_user` for SQL rules. See `tests/`.
 

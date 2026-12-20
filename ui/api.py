@@ -28,8 +28,8 @@ def read_error(response):
 
 
 def call(method, path, **kwargs):
-    user_id = st.session_state.get("user_id")
-    headers = {"X-User-Id": str(user_id)} if user_id else {}
+    token = st.session_state.get("token")
+    headers = {"Authorization": f"Bearer {token}"} if token else {}
     try:
         response = requests.request(
             method, f"{API_BASE_URL}{path}", headers=headers, timeout=TIMEOUT_SECONDS, **kwargs
@@ -39,6 +39,10 @@ def call(method, path, **kwargs):
             "Cannot reach the API. Start it with: uvicorn app.main:app --reload"
         ) from error
     if not response.ok:
+        if response.status_code == 401 and token:
+            # The sign-in has expired or the API restarted with a new key.
+            st.session_state.pop("token", None)
+            st.session_state.pop("user", None)
         raise ApiError(read_error(response))
     return response.json()
 

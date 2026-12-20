@@ -29,34 +29,35 @@ VALUES
     (3, 'DEMO-NGO-001', 'Securities and Exchange Commission of Pakistan', FALSE, 'Multi-sector'),
     (4, 'DEMO-NGO-002', 'Social Welfare Department Gilgit-Baltistan', FALSE, 'Shelter');
 
--- These bcrypt hashes use random demo-only secrets; no plaintext credentials are stored.
+-- Every sample account signs in with the password seismowatch-demo (see README).
+-- Only its PBKDF2 hash is stored, in the same format app/security.py writes.
 INSERT INTO SystemUser
     (user_id, org_id, full_name, email, password_hash, role, is_active, created_at) VALUES
     (1, NULL, 'SeismoWatch Demo Administrator', 'admin@example.test',
-     '$2b$12$mVi9uLIdz3x6r2/EgAUS.uGPi51gR8Rs2quu/Rc60aXe7WUNZPWIy',
+     'pbkdf2_sha256$600000$f3WQzyEat_3FP8r895cNEQ$pV6noWfyfEFHLNZsJ_QYrVp6VeqeqydYuNQU8v1k8q4',
      'Admin', TRUE, '2026-09-10 08:00:00'),
     (2, 1, 'NDMA Demo Coordinator', 'ndma.coordinator@example.test',
-     '$2b$12$drnm7cxTB43f3e3fYFXtA.GAqhWR.wV/eueUZMJSff0RVy8cGtCG.',
+     'pbkdf2_sha256$600000$oMC7nztADzxi5p-XPFhBtg$u_Z1UpdyJxaE1LTxQb84K91RAwqonMptEpc_4beHxyo',
      'OrgCoordinator', TRUE, '2026-09-10 08:05:00'),
     (3, 2, 'Sindh PDMA Demo Coordinator', 'pdma.coordinator@example.test',
-     '$2b$12$WTyLKKLEpCjcaWYPxV2AxeCj8YqU5RUMd/yoGOVOeYYOkAvYrKw4i',
+     'pbkdf2_sha256$600000$6WUqfbZbCq9KVTveRVxfxw$jOuInnbiAZ4sZ03o2qmYvyEXAf4wRHKtRg9xBWRewwU',
      'OrgCoordinator', TRUE, '2026-09-10 08:10:00'),
     (4, 3, 'Edhi Demo Coordinator', 'edhi.coordinator@example.test',
-     '$2b$12$lsTdqr6t.tP0Ey0oNDUmhOqIJptkybNWvCeZrLQeRDUc36OMF.TqK',
+     'pbkdf2_sha256$600000$VcnS-SUdBB_ylJqimU71Zw$ipFdz-eR6_Eu-E1gz2307Qoit71WS47IxFvjun1waMI',
      'OrgCoordinator', TRUE, '2026-09-10 08:15:00'),
     (5, 4, 'North Valley Demo Coordinator', 'north-valley.coordinator@example.test',
-     '$2b$12$.kWO5RHVt20V/t6yRsqDGOHkh056dXqrYZn9h4O20LMF/tYXKRjLK',
+     'pbkdf2_sha256$600000$q9RI64yQRZsqTWtZ7SEI5g$m7Kp-9a9odWaCCFFkJJmpCMhqGNozg3qmbbZJYpZWXA',
      'OrgCoordinator', TRUE, '2026-09-10 08:20:00'),
     -- Field officers for the three approved organizations. Incident reports
     -- (68_seed_incidents.sql) are filed by these users.
     (6, 1, 'NDMA Demo Field Officer', 'ndma.officer@example.test',
-     '$2b$12$9a5h7aAZXrBdzpIT5sldWOwoFxTEXVItVhPssdmOMsbEgQlR.mIsi',
+     'pbkdf2_sha256$600000$4qwxnReOu-uPSCTtSWbbLg$7B-i5bXRh9Xtn2zCrOWOr9MpkOGp5jO4VL6oCihV00A',
      'FieldOfficer', TRUE, '2026-09-10 08:25:00'),
     (7, 2, 'Sindh PDMA Demo Field Officer', 'pdma.officer@example.test',
-     '$2b$12$A.DHjxMFKwOo1C7Y.qKn9.Cg0e/e1FS.SSFdyZXMQ7vqFgIJHJgfC',
+     'pbkdf2_sha256$600000$al8s0GYmw3UdPuOlowyKCg$M3P-ZRjkoTRnisYeq-aoxjMR7Mg1a8J8s8QdoXl4CkA',
      'FieldOfficer', TRUE, '2026-09-10 08:30:00'),
     (8, 3, 'Edhi Demo Field Officer', 'edhi.officer@example.test',
-     '$2b$12$oX/rDOMxNU6FKpiPxMhvruRiU7groPcPow9i7Shpq.4Zb7ySL.E3y',
+     'pbkdf2_sha256$600000$hdQFfMEMseAGZBjTa8dn0w$Tbjqq-J0puSITrJfDLgW_Qh9fMSTKEikRQXHKOyEem4',
      'FieldOfficer', TRUE, '2026-09-10 08:35:00');
 
 UPDATE Organization
