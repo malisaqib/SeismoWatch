@@ -46,7 +46,18 @@ INSERT INTO SystemUser
      'OrgCoordinator', TRUE, '2026-09-10 08:15:00'),
     (5, 4, 'North Valley Demo Coordinator', 'north-valley.coordinator@example.test',
      '$2b$12$.kWO5RHVt20V/t6yRsqDGOHkh056dXqrYZn9h4O20LMF/tYXKRjLK',
-     'OrgCoordinator', TRUE, '2026-09-10 08:20:00');
+     'OrgCoordinator', TRUE, '2026-09-10 08:20:00'),
+    -- Field officers for the three approved organizations. Incident reports
+    -- (68_seed_incidents.sql) are filed by these users.
+    (6, 1, 'NDMA Demo Field Officer', 'ndma.officer@example.test',
+     '$2b$12$9a5h7aAZXrBdzpIT5sldWOwoFxTEXVItVhPssdmOMsbEgQlR.mIsi',
+     'FieldOfficer', TRUE, '2026-09-10 08:25:00'),
+    (7, 2, 'Sindh PDMA Demo Field Officer', 'pdma.officer@example.test',
+     '$2b$12$A.DHjxMFKwOo1C7Y.qKn9.Cg0e/e1FS.SSFdyZXMQ7vqFgIJHJgfC',
+     'FieldOfficer', TRUE, '2026-09-10 08:30:00'),
+    (8, 3, 'Edhi Demo Field Officer', 'edhi.officer@example.test',
+     '$2b$12$oX/rDOMxNU6FKpiPxMhvruRiU7groPcPow9i7Shpq.4Zb7ySL.E3y',
+     'FieldOfficer', TRUE, '2026-09-10 08:35:00');
 
 UPDATE Organization
    SET approval_status = 'Approved',
