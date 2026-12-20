@@ -8,11 +8,19 @@ CS220 Database Design and Implementation, Fall 2026.
 - Application: Python (FastAPI for the API, Streamlit for the screens)
 - Extension: semantic search over field reports with ChromaDB
 
-## Start here
+## Documentation
 
-1. Read [docs/PLAN.md](docs/PLAN.md) for who does what and in which order.
-2. Open your own brief in [docs/tasks](docs/tasks).
-3. Read [docs/MYSQL_NOTES.md](docs/MYSQL_NOTES.md) before you write SQL.
+| Document | Contents |
+|---|---|
+| [1. Design and rationale](docs/1-design.md) | The problem, entities, relationships, EER features, ER diagram and design decisions |
+| [2. Functional dependencies and normalization](docs/2-normalization.md) | FDs of every table, BCNF proof and the one planned exception |
+| [3. Schema, rules, indexes and transactions](docs/3-schema-and-rules.md) | DDL files, constraints, triggers, procedures, views, EXPLAIN analysis, transactions and database accounts |
+| [4. Reporting queries](docs/4-queries.md) | Twelve reporting queries with their SQL and sample output |
+| [5. User guide](docs/5-user-guide.md) | Installing, signing in and using each screen |
+| [ER diagram](docs/ER_Diagram.png) ([PDF](docs/ER_Diagram.pdf)) | All 20 tables with keys and relationships |
+| [Individual reflections](docs/reflections) | One page per team member |
+
+How we split and organized the work is in [docs/PLAN.md](docs/PLAN.md), with each person's brief in [docs/tasks](docs/tasks). [docs/MYSQL_NOTES.md](docs/MYSQL_NOTES.md) has the SQL conventions we followed.
 
 ## Set up your computer
 
@@ -51,6 +59,8 @@ The app has a sign-in box in the side menu. You can look around without signing 
 | `edhi.coordinator@example.test` | Organization coordinator | Edhi Relief Foundation |
 | `north-valley.coordinator@example.test` | Organization coordinator | North Valley Community Relief (still pending approval) |
 | `ndma.officer@example.test`, `pdma.officer@example.test`, `edhi.officer@example.test` | Field officer | NDMA, Sindh PDMA, Edhi |
+
+There are coordinator accounts for 13 organizations in total. The full list is in the [user guide](docs/5-user-guide.md#sign-in).
 
 The API signs people in with `POST /auth/login` and expects `Authorization: Bearer <token>` after that. In http://localhost:8000/docs, call `/auth/login` first, then paste the token into **Authorize** at the top.
 

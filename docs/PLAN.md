@@ -55,6 +55,7 @@ Pack 5 can start the search part before the tables exist, using a few sample rep
 | `41` to `44` | Views | Ali, Shahmeer, Musa, Maryam |
 | `51`, `52` | Database accounts | Fatima, Ali |
 | `61` to `68` | Sample data, in the same order as the tables | Each table's owner |
+| `69` | More sample data, so every table has at least 10 rows | Ali |
 
 `python db/build.py` runs these files in order. If your file uses tables from another pack that may not be merged yet, such as a view or sample data, start it with a line like this:
 
@@ -64,7 +65,7 @@ Pack 5 can start the search part before the tables exist, using a few sample rep
 
 The build then skips the file until those tables exist, instead of failing.
 
-Sample data uses fixed IDs so the files can refer to each other. Disasters are 1 to 3 and locations are 1 to 6. See `db/62_seed_disasters.sql`.
+Sample data uses fixed IDs so the files can refer to each other. Files 61 to 68 create disasters 1 to 3 and locations 1 to 6 (see `db/62_seed_disasters.sql`). `db/69_seed_more.sql` adds disasters 4 to 10, locations 7 to 14 and more of every other table, and leaves the earlier records unchanged because the tests check them.
 
 ## Rules that affect more than one pack
 
