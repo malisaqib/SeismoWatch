@@ -12,6 +12,7 @@ streamlit-folium
 
 # Semantic search
 chromadb
+tokenizers<1  # tokenizers 1.0 breaks ChromaDB's built-in embedding model
 groq
 
 # Tests
