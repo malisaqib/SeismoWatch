@@ -21,9 +21,15 @@ def settings():
         **load_settings(),
         "MYSQL_DATABASE": "seismowatch_test",
         "MYSQL_USER": "seismo_app_test",
+        "SEARCH_MYSQL_USER": "seismo_search_test",
     }
     build(test_settings, report=lambda line: None)
-    return test_settings
+    # Code that reads its settings from the environment, such as the search
+    # pipeline, must also use the test database and accounts.
+    with pytest.MonkeyPatch.context() as environment:
+        for name in ("MYSQL_DATABASE", "MYSQL_USER", "SEARCH_MYSQL_USER"):
+            environment.setenv(name, test_settings[name])
+        yield test_settings
 
 
 def connect(settings, user, password):
