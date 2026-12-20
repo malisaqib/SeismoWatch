@@ -1,4 +1,5 @@
 import pytest
+from sign_in import signed_in
 
 LOCATION = {
     "province": "KP",
@@ -16,7 +17,7 @@ DISASTER = {
     "projected_end_date": "2027-01-31",
     "locations": [LOCATION],
 }
-AS_USER_9 = {"X-User-Id": "9"}
+AS_USER_9 = signed_in(9)
 
 
 @pytest.fixture

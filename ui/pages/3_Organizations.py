@@ -1,6 +1,6 @@
 import streamlit as st
 from api import get, patch, post
-from components import saved, show_errors, start_page, table
+from components import saved, show_errors, signed_in_user, start_page, table
 
 ORG_TYPES = ["Government", "NGO"]
 GOVERNMENT_TIERS = ["Federal", "Provincial", "District"]
@@ -14,8 +14,9 @@ def organization_label(organization):
 
 
 def registration_form():
+    # Outside the form, so the fields below change as soon as the type is picked.
+    org_type = st.selectbox("Organization type", ORG_TYPES)
     with st.form("register_organization", clear_on_submit=True):
-        org_type = st.selectbox("Organization type", ORG_TYPES)
         org_name = st.text_input("Organization name", max_chars=200).strip()
         contact_email = st.text_input("Contact email", max_chars=254).strip()
         contact_phone = st.text_input("Contact phone", max_chars=30).strip()
@@ -102,7 +103,15 @@ def review_organizations():
                 saved(f"{organization['org_name']} marked {status.lower()}.")
 
 
+def signed_in_role():
+    user = signed_in_user()
+    return user and user["role"]
+
+
 def account_management():
+    if signed_in_role() != "Admin":
+        st.info("Sign in as an administrator to create and edit accounts.")
+        return
     st.subheader("Create an account")
     organizations = []
     with show_errors():
@@ -285,6 +294,9 @@ def performance_reports():
             columns[3].metric("Cancelled commitments", report["cancelled_commitments"])
 
     st.subheader("My organization's commitments")
+    if signed_in_role() != "OrgCoordinator":
+        st.info("Sign in as an organization coordinator to see your organization's commitments.")
+        return
     with show_errors():
         dashboard = get("/organizations/me/dashboard")
         table(

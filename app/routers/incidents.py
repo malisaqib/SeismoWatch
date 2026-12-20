@@ -84,7 +84,7 @@ def get_report(report_id: int):
 @router.post("", status_code=201)
 def submit_report(data: ReportInput, user_id: CurrentUserId):
     if user_id is None:
-        raise HTTPException(400, "Set your user ID before submitting a report.")
+        raise HTTPException(401, "Sign in before submitting a report.")
     with get_cursor(user_id) as cursor:
         cursor.execute("""
             SELECT t.org_id, t.location_id, t.team_status FROM FieldTeam t

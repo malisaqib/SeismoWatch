@@ -3,8 +3,9 @@ from uuid import uuid4
 import pytest
 
 from app.database import get_cursor
+from sign_in import signed_in
 
-ADMIN_HEADERS = {"X-User-Id": "1"}
+ADMIN_HEADERS = signed_in(1)
 
 
 def test_admin_can_have_no_organization_and_password_is_hashed(client, needs_tables):
@@ -70,7 +71,7 @@ def test_sp1_rejects_ineligible_or_duplicate_enrollment(
     needs_tables("Organization", "SystemUser", "ReliefProgram", "ProgramEnrollment")
     response = client.post(
         f"/programs/{program_id}/enroll",
-        headers={"X-User-Id": user_id},
+        headers=signed_in(user_id),
     )
     assert response.status_code == 400
     assert expected_detail in response.json()["detail"]

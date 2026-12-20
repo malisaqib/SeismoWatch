@@ -7,6 +7,7 @@ import json
 import pytest
 
 from search.db_connector import document
+from sign_in import signed_in
 
 
 class MemoryCollection:
@@ -184,7 +185,7 @@ def test_submit_and_read_incident(client, require_incidents):
     """)
     pair = cursor.fetchone()
     assert pair is not None, "Need an active seeded team and officer."
-    response = client.post("/incidents", headers={"X-User-Id": str(pair["user_id"])}, json={
+    response = client.post("/incidents", headers=signed_in(str(pair["user_id"])), json={
         "team_id": pair["team_id"], "location_id": pair["location_id"],
         "report_title": "Test field report", "report_body": "Test water shortage observation.",
         "severity_flag": "Warning", "team_status_reported": "Needs Support",

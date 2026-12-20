@@ -39,6 +39,25 @@ The last command starts MySQL and builds the database. Run it again whenever a f
 | Look inside with MySQL Workbench | Host 127.0.0.1, port 3307, user `root`, password from `.env` |
 | Stop MySQL | `docker compose stop` |
 
+## Sign in
+
+The app has a sign-in box in the side menu. You can look around without signing in, but saving most changes needs an account. Every sample account uses the password `seismowatch-demo`.
+
+| Email | Role | Organization |
+|---|---|---|
+| `admin@example.test` | Admin | none |
+| `ndma.coordinator@example.test` | Organization coordinator | National Disaster Management Authority |
+| `pdma.coordinator@example.test` | Organization coordinator | Sindh PDMA |
+| `edhi.coordinator@example.test` | Organization coordinator | Edhi Relief Foundation |
+| `north-valley.coordinator@example.test` | Organization coordinator | North Valley Community Relief (still pending approval) |
+| `ndma.officer@example.test`, `pdma.officer@example.test`, `edhi.officer@example.test` | Field officer | NDMA, Sindh PDMA, Edhi |
+
+The API signs people in with `POST /auth/login` and expects `Authorization: Bearer <token>` after that. In http://localhost:8000/docs, call `/auth/login` first, then paste the token into **Authorize** at the top.
+
+## Semantic search
+
+Searching reports needs a free Groq API key from https://console.groq.com/keys. Put it in `.env` as `GROQ_API_KEY=...`, restart the API, then press **Refresh search index** on the Reports and Search page before asking a question. Everything else works without a key.
+
 ## Folders
 
 | Folder | What goes in it |

@@ -1,32 +1,17 @@
-import base64
-import hashlib
-import secrets
-
 from fastapi import APIRouter, HTTPException
 
 from app.authorization import require_actor
 from app.current_user import CurrentUserId
 from app.database import get_cursor, insert_row, update_row
 from app.schemas.users import User, UserChanges, UserInput
+from app.security import hash_password
 
 router = APIRouter(tags=["Users"])
-
-PASSWORD_HASH_ITERATIONS = 600_000
 
 USER_SELECT = """
     SELECT user_id, org_id, full_name, email, role, is_active, created_at
       FROM SystemUser
 """
-
-
-def hash_password(password):
-    salt = secrets.token_bytes(16)
-    digest = hashlib.pbkdf2_hmac(
-        "sha256", password.encode("utf-8"), salt, PASSWORD_HASH_ITERATIONS
-    )
-    salt_text = base64.urlsafe_b64encode(salt).decode("ascii").rstrip("=")
-    digest_text = base64.urlsafe_b64encode(digest).decode("ascii").rstrip("=")
-    return f"pbkdf2_sha256${PASSWORD_HASH_ITERATIONS}${salt_text}${digest_text}"
 
 
 def fetch_user(cursor, user_id):

@@ -1,6 +1,6 @@
 # Pack 4: field teams, households and aid
 
-**Owner:** Maryam (to confirm)
+**Owner:** Maryam
 
 You own the last step: field teams go out, families are registered, and each family's aid is recorded without duplicates.
 
